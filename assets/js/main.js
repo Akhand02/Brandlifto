@@ -155,8 +155,6 @@
     const n = items.length;
     const nameEl = document.querySelector(".flow__name");
     const kindEl = document.querySelector(".flow__kind");
-    const dotsEl = document.querySelector(".flow__dots");
-    const dots = items.map(() => dotsEl.appendChild(document.createElement("span")));
     let cur = 0, timer = null;
     const layout = () => {
       const narrow = window.innerWidth < 860;
@@ -176,15 +174,13 @@
         el.classList.toggle("is-center", d === 0);
         el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
       });
-      dots.forEach((dt, i) => dt.classList.toggle("is-on", i === cur));
       nameEl.textContent = items[cur].dataset.name;
       kindEl.textContent = items[cur].dataset.kind;
     };
     const go = (to) => { cur = (to + n) % n; layout(); };
-    const play = () => { if (!reduced && !timer) timer = setInterval(() => go(cur + 1), 2400); };
+    const play = () => { if (!reduced && !timer) timer = setInterval(() => go(cur + 1), 1300); };
     const pause = () => { clearInterval(timer); timer = null; };
     items.forEach((el, i) => el.addEventListener("click", () => { go(i); pause(); play(); }));
-    document.querySelectorAll(".flow__btn").forEach((b) => b.addEventListener("click", () => { go(cur + Number(b.dataset.dir)); pause(); play(); }));
     flow.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
       if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
