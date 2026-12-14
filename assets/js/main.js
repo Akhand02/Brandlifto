@@ -99,14 +99,14 @@
   }
 
   /* ---- Hero parallax, cursor glow, 3D headline ---- */
-  const heroBg = document.querySelector(".hero__bg");
+  const heroPhoto = document.querySelector(".hero__photo");
   const glow = document.querySelector(".cursor-glow");
   const extrude = document.querySelector(".extrude");
   if (finePointer && !reduced) {
     window.addEventListener("pointermove", (e) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      if (heroBg) { heroBg.style.setProperty("--px", `${nx * -24}px`); heroBg.style.setProperty("--py", `${ny * -16}px`); }
+      if (heroPhoto) { heroPhoto.style.setProperty("--hry", `${-14 + nx * 12}deg`); heroPhoto.style.setProperty("--hrx", `${4 - ny * 10}deg`); }
       if (glow) { glow.style.setProperty("--cx", `${e.clientX}px`); glow.style.setProperty("--cy", `${e.clientY}px`); }
       if (extrude) {
         const r = extrude.getBoundingClientRect();
@@ -133,6 +133,34 @@
         card.style.setProperty("--my", 0);
       });
     });
+  }
+
+  /* ---- Partner wall: cards drop in, then a spotlight moves from logo to logo ---- */
+  const wall = document.querySelector(".logo-wall");
+  if (wall) {
+    const cards = [...wall.querySelectorAll(".logo-card")];
+    cards.forEach((c, i) => c.style.setProperty("--i", i));
+    let timer = null, idx = -1;
+    const step = () => {
+      cards.forEach((c) => c.classList.remove("is-lit"));
+      let next;
+      do { next = Math.floor(Math.random() * cards.length); } while (next === idx && cards.length > 1);
+      idx = next;
+      cards[idx].classList.add("is-lit");
+    };
+    const start = () => { if (!timer && !reduced) { step(); timer = setInterval(step, 1800); } };
+    const stop = () => { clearInterval(timer); timer = null; cards.forEach((c) => c.classList.remove("is-lit")); };
+    wall.addEventListener("mouseenter", stop);
+    wall.addEventListener("mouseleave", () => { if (wall.dataset.visible) start(); });
+    if (!reduced && "IntersectionObserver" in window) {
+      wall.classList.add("is-armed");
+      new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          wall.classList.add("is-in"); wall.dataset.visible = "1";
+          setTimeout(start, 900);
+        } else { delete wall.dataset.visible; stop(); }
+      }), { threshold: 0.3 }).observe(wall);
+    }
   }
 
   /* ---- Counters ---- */

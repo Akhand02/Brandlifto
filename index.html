@@ -71,20 +71,33 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
-      <img class="hero__bg" src="assets/img/events/hero-global-education-interact.webp" alt="Students holding participation certificates at The Global Education Interact" fetchpriority="high" />
-      <div class="hero__shade"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
       <canvas class="hero__3d" id="stage3d" aria-hidden="true"></canvas>
-      <div class="wrap hero__content">
-        <p class="eyebrow eyebrow--light">Experiential marketing · Events · Brand promotion</p>
-        <h1 class="hero__title">
-          <span class="split-line"><span>Experiences that <em>connect.</em></span></span>
-          <span class="split-line"><span style="animation-delay:.15s">Events that <span class="accent">move people.</span></span></span>
-        </h1>
-        <p class="hero__lead">We turn ideas into experiences people remember: educational expos, campus events, innovation challenges, brand activations and end-to-end event management for institutions and brands across India.</p>
-        <div class="hero__actions">
-          <a class="btn btn--accent" href="#contact">Start your project →</a>
-          <a class="btn btn--ghost" href="#work">See our work</a>
+      <div class="wrap hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow eyebrow--light">Experiential marketing · Events · Brand promotion</p>
+          <h1 class="hero__title">
+            <span class="split-line"><span>Experiences that <em>connect.</em></span></span>
+            <span class="split-line"><span style="animation-delay:.15s">Events that <span class="accent">move people.</span></span></span>
+          </h1>
+          <p class="hero__lead">We turn ideas into experiences people remember: educational expos, campus events, innovation challenges, brand activations and end-to-end event management for institutions and brands across India.</p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#contact">Start your project →</a>
+            <a class="btn btn--ghost" href="#work">See our work</a>
+          </div>
+          <ul class="hero__stats" aria-label="Brandlifto in numbers">
+            <li><b>75+</b><span>Events delivered</span></li>
+            <li><b>50K+</b><span>Leads generated</span></li>
+            <li><b>30+</b><span>Partners</span></li>
+          </ul>
         </div>
+        <figure class="hero__photo">
+          <div class="hero__frame">
+            <img src="assets/img/events/hero-global-education-interact.webp" width="1560" height="1170" alt="Brandlifto founders with students holding participation certificates at The Global Education Interact" fetchpriority="high" />
+          </div>
+          <figcaption class="hero__chip hero__chip--event"><span class="hero__dot" aria-hidden="true"></span>The Global Education Interact · New Delhi</figcaption>
+          <div class="hero__chip hero__chip--stat" aria-hidden="true"><b>98%</b> client satisfaction</div>
+        </figure>
       </div>
       <div class="ticker" aria-hidden="true">
         <div class="ticker__track">
@@ -98,56 +111,17 @@
     <section class="partners" aria-labelledby="partners-title">
       <div class="wrap">
         <p class="partners__title" id="partners-title">Trusted by universities, global education brands and media partners</p>
-        <div class="logo-marquee">
-          <div class="logo-marquee__row">
-            <ul class="logo-marquee__track">
-              <li class="logo-tile"><img src="assets/img/partners/lpu.webp" alt="Lovely Professional University" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/shiv-nadar.webp" alt="Shiv Nadar University" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/times-of-india.webp" alt="The Times of India" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/unacademy.webp" alt="Unacademy" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/tc-global.webp" alt="The Chopras / TC Global" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/siec.webp" alt="SIEC" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/viec.webp" alt="VIEC" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/edwise.webp" alt="Edwise" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/guby-rogers.webp" alt="Guby Rogers" loading="lazy" /></li>
-            </ul>
-            <ul class="logo-marquee__track" aria-hidden="true">
-              <li class="logo-tile"><img src="assets/img/partners/lpu.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/shiv-nadar.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/times-of-india.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/unacademy.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/tc-global.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/siec.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/viec.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/edwise.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/guby-rogers.webp" alt="" loading="lazy" /></li>
-            </ul>
-          </div>
-          <div class="logo-marquee__row logo-marquee__row--rev" aria-hidden="true">
-            <ul class="logo-marquee__track">
-              <li class="logo-tile"><img src="assets/img/partners/siec.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/times-of-india.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/edwise.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/lpu.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/tc-global.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/guby-rogers.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/shiv-nadar.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/viec.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/unacademy.webp" alt="" loading="lazy" /></li>
-            </ul>
-            <ul class="logo-marquee__track">
-              <li class="logo-tile"><img src="assets/img/partners/siec.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/times-of-india.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/edwise.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/lpu.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/tc-global.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/guby-rogers.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/shiv-nadar.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/viec.webp" alt="" loading="lazy" /></li>
-              <li class="logo-tile"><img src="assets/img/partners/unacademy.webp" alt="" loading="lazy" /></li>
-            </ul>
-          </div>
-        </div>
+        <ul class="logo-wall">
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/lpu.webp" alt="Lovely Professional University" loading="lazy" /></div><span class="logo-card__tag">University</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/shiv-nadar.webp" alt="Shiv Nadar University" loading="lazy" /></div><span class="logo-card__tag">University</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/times-of-india.webp" alt="The Times of India" loading="lazy" /></div><span class="logo-card__tag">Media partner</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/unacademy.webp" alt="Unacademy" loading="lazy" /></div><span class="logo-card__tag">EdTech</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/tc-global.webp" alt="The Chopras / TC Global" loading="lazy" /></div><span class="logo-card__tag">Global education</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/siec.webp" alt="SIEC" loading="lazy" /></div><span class="logo-card__tag">Global education</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/viec.webp" alt="VIEC" loading="lazy" /></div><span class="logo-card__tag">Global education</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/edwise.webp" alt="Edwise" loading="lazy" /></div><span class="logo-card__tag">Global education</span></li>
+          <li class="logo-card"><div class="logo-card__face"><img src="assets/img/partners/guby-rogers.webp" alt="Guby Rogers" loading="lazy" /></div><span class="logo-card__tag">Global education</span></li>
+        </ul>
       </div>
     </section>
 
@@ -264,9 +238,9 @@
               <div class="work__media"><img src="assets/img/events/lpu-grand-finale.webp" width="1600" height="1067" alt="Grand finale stage with confetti and participants at LPU" loading="lazy" /></div>
               <figcaption><span class="tag">LPU</span><h3>Innovation Challenge Grand Finale</h3></figcaption>
             </figure>
-            <figure class="work__item" style="--ar:1400/934">
-              <div class="work__media"><img src="assets/img/events/bharat-innovation-challenge-2.webp" width="1400" height="934" alt="Large group of participants at Bharat Innovation Challenge 2.0" loading="lazy" /></div>
-              <figcaption><span class="tag">LPU</span><h3>Bharat Innovation Challenge 2.0</h3></figcaption>
+            <figure class="work__item" style="--ar:1296/644">
+              <div class="work__media"><img src="assets/img/events/expo-conversation.webp" width="1296" height="644" alt="Visitors talking with exhibitors at an education expo" loading="lazy" /></div>
+              <figcaption><span class="tag">Education Expo</span><h3>Exhibitor &amp; Student Connect</h3></figcaption>
             </figure>
           </div>
           <div class="work__row">
@@ -321,7 +295,7 @@
           <p class="eyebrow">Who we work with</p>
           <h2 class="h2" id="serve-title">A GROWING <em>ecosystem.</em></h2>
           <p>India's education ecosystem is full of opportunities for experiential engagement. As institutions look for better ways to connect with students, parents, industry and new technology, professionally designed experiences have become a key channel, and brands want in.</p>
-          <img class="serve__img" src="assets/img/events/campus-group.webp" width="1600" height="1066" alt="Students, faculty and organisers in a large group photo on a university campus" loading="lazy" />
+          <img class="serve__img" src="assets/img/events/bharat-innovation-challenge-2.webp" width="1400" height="934" alt="Students, faculty and organisers in a large group photo at Lovely Professional University" loading="lazy" />
         </div>
         <ol class="serve__list">
           <li><span>01</span><div><h3>Schools &amp; networks</h3><p>Career expos, exhibitions and inter-school events.</p></div></li>
@@ -448,7 +422,7 @@
           </figure>
           <figure class="quote"><span class="quote__mark" aria-hidden="true">“</span>
             <blockquote>Their brand promotion strategies helped us reach new audiences and increase our market presence significantly. Truly professional and results-driven.</blockquote>
-            <figcaption><b>Emily Rodriguez</b><span>Brand Manager · Fashion Forward</span></figcaption>
+            <figcaption><b>Ananya Mehra</b><span>Brand Manager · Fashion Forward</span></figcaption>
           </figure>
         </div>
         <div class="proof">
