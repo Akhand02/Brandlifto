@@ -22,6 +22,37 @@
   });
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
 
+  /* ---- Nav: sliding pill follows hover, rests on the section in view ---- */
+  const links = [...nav.querySelectorAll(".nav__links a")];
+  const pill = nav.querySelector(".nav__pill");
+  let current = null;
+  const movePill = (a) => {
+    if (!pill) return;
+    if (!a) { pill.classList.remove("is-on"); return; }
+    pill.style.width = a.offsetWidth + "px";
+    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    pill.classList.add("is-on");
+  };
+  links.forEach((a) => {
+    a.addEventListener("mouseenter", () => movePill(a));
+    a.addEventListener("focus", () => movePill(a));
+  });
+  nav.querySelector(".nav__links").addEventListener("mouseleave", () => movePill(current));
+  const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const setActive = () => {
+    const y = window.innerHeight * 0.35;
+    let found = null;
+    sections.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) found = links[i]; });
+    if (found !== current) {
+      links.forEach((a) => a.classList.toggle("is-active", a === found));
+      current = found;
+      if (!nav.querySelector(".nav__links:hover")) movePill(current);
+    }
+  };
+  window.addEventListener("scroll", setActive, { passive: true });
+  window.addEventListener("resize", () => movePill(current));
+  setActive();
+
   /* ---- 3D scroll reveal ---- */
   const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__intro, .about > *, .vm__card, .pcard, .team__intro, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
   const revealEls = document.querySelectorAll(revealSel);
