@@ -413,11 +413,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 .pcard:hover .pcard__img { filter: grayscale(0) contrast(1.04); }
 @media (hover: none) { .pcard__img { filter: contrast(1.04); } }
+.pcard--cut .pcard__img { left: auto; right: -8%; height: 78%; width: auto; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 8px), 0); }
 /* full photo card (photo with its own background) */
-.pcard--photo .pcard__img { inset: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 0; transform-origin: 62% 30%; transform: scale(1.06) translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px), 0); }
-.pcard--photo:hover .pcard__img { transform: scale(1.06) translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px), 0); }
-.pcard--photo .pcard__bgname { z-index: 2; -webkit-text-stroke-color: rgba(255,255,255,.35); mix-blend-mode: overlay; }
-.pcard--photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(70% 55% at 62% 34%, transparent 35%, rgba(13,11,9,.78) 100%), linear-gradient(180deg, rgba(42,34,27,.35), transparent 30%); }
 .pcard__info {
   position: absolute; z-index: 2; inset: auto 0 0 0; padding: 120px 26px 26px;
   background: linear-gradient(180deg, transparent 0%, rgba(13,11,9,.75) 38%, #0d0b09 78%);
