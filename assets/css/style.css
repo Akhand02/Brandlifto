@@ -380,10 +380,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- Founders: editorial portrait cards ---------- */
 .team { background: var(--ink); color: var(--paper); padding: 130px 0; position: relative; overflow: hidden; }
 .team::before { content: ""; position: absolute; width: 900px; height: 900px; left: -300px; top: -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,74,28,.22), transparent); pointer-events: none; }
-.team__wrap { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 60px; align-items: center; }
+.team__wrap { position: relative; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.8fr); gap: 48px; align-items: center; }
 .team__intro p:not(.eyebrow) { color: var(--muted-light); font-size: 18px; margin: 24px 0 32px; max-width: 380px; }
-.team__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; perspective: 1400px; }
+.team__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1400px; }
 .team__cards .pcard:nth-child(2) { margin-top: 70px; }
+@media (max-width: 1180px) { .team__wrap { grid-template-columns: 1fr; gap: 44px; } .team__intro p:not(.eyebrow) { max-width: 560px; } }
 
 .pcard {
   --mx: 0; --my: 0;
@@ -423,7 +424,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .pcard__no { position: absolute; right: 24px; bottom: 26px; font: 900 15px/1 var(--display); color: var(--accent); letter-spacing: .08em; }
 .pcard__role { margin: 0 0 8px; font: 600 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
 .pcard__name { font: 900 clamp(22px, 2vw, 28px)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 14px; max-width: 85%; }
-.pcard__phone { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: rgba(245,239,230,.08); border: 1px solid rgba(245,239,230,.16); color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 600; transition: background .25s, border-color .25s, transform .25s var(--ease); }
+.pcard__phone { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: rgba(245,239,230,.08); border: 1px solid rgba(245,239,230,.16); color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 600; transition: background .25s, border-color .25s, transform .25s var(--ease); }
 .pcard__phone span { color: var(--accent); }
 .pcard__phone:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 .pcard__phone:hover span { color: #fff; }
