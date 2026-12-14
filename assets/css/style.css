@@ -434,6 +434,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 40px; background: var(--line); border-radius: 18px; overflow: hidden; }
 .proof div { background: var(--paper); padding: 26px; text-align: center; color: var(--muted); font-size: 14px; }
 .proof b { display: block; font: 900 34px/1 var(--display); color: var(--ink); margin-bottom: 6px; }
+/* All headings and number labels in capitals */
+.svc h4, .case h4, .serve__list h3 { text-transform: uppercase; }
+.stat__l, .numbers__sub span, .case dd, .proof div { text-transform: uppercase; letter-spacing: .08em; }
 
 /* ---------- Lift-off band ---------- */
 .liftoff { background: var(--accent); color: #fff; padding: 120px 0; text-align: center; overflow: hidden; position: relative; perspective: 800px; }
