@@ -239,10 +239,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   transition: box-shadow .6s;
 }
 .flow__card img { max-height: 92px; max-width: 100%; width: auto; object-fit: contain; }
-.flow__card--text { display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: center; }
-.flow__card--text b { font: 900 22px/1.05 var(--display); color: var(--ink); text-transform: uppercase; letter-spacing: -.01em; }
-.flow__card--text small { font-size: 13px; color: var(--muted); }
-.flow__icon { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 6px; border-radius: 50%; background: linear-gradient(145deg, var(--accent-2), var(--accent)); font-size: 20px; }
+.flow__card--fill { padding: 0; overflow: hidden; }
+.flow__card--fill img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .flow__item.is-center .flow__card { box-shadow: 0 0 0 3px var(--accent), 0 40px 70px -26px rgba(255,74,28,.55); }
 .flow__meta { position: relative; text-align: center; min-height: 52px; }
 .flow__name { display: block; font: 900 22px/1.1 var(--display); text-transform: uppercase; color: var(--ink); }
@@ -576,8 +574,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .flow { height: 230px; margin-top: 28px; }
   .flow__item { width: 190px; height: 116px; margin-left: -95px; top: 20px; }
   .flow__card img { max-height: 70px; }
-  .flow__card--text b { font-size: 17px; }
-  .wall__row img { height: 240px; }
+    .wall__row img { height: 240px; }
 }
 @media (max-width: 560px) {
   .cases, .form__row, .values, .team__cards { grid-template-columns: 1fr; }
