@@ -224,12 +224,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 .flow__card {
   width: 100%; height: 100%; border-radius: 22px; background: #fff;
-  display: grid; place-items: center; padding: 18px 26px;
+  display: flex; align-items: center; justify-content: center; padding: 18px 26px;
   box-shadow: 0 0 0 1px rgba(11,10,9,.07), 0 30px 50px -26px rgba(11,10,9,.45);
   -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgba(255,255,255,.28));
   transition: box-shadow .6s;
 }
-.flow__card img { max-height: 92px; max-width: 100%; width: auto; object-fit: contain; }
+.flow__card img { display: block; flex: 0 1 auto; max-height: 92px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
 .flow__card--fill { padding: 0; overflow: hidden; }
 .flow__card--fill img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .flow__item.is-center .flow__card { box-shadow: 0 0 0 3px var(--accent), 0 40px 70px -26px rgba(255,74,28,.55); }
