@@ -44,7 +44,7 @@ Design: purple â†’ pink gradient on dark navy, Inter font, generic template
 - **Who we serve:** Schools & networks Â· Universities & colleges Â· Robotics & tech institutes Â· Global education brands Â· Corporate & industry.
 - **Founders:** Saharsh Kumar Shrivastav, Ehtesham-ul Haque (co-founders, photos in brochure).
 - **Contact:** +91 62075 77121 (phone/WhatsApp) Â· info@brandlifto.in Â· brandlifto.world Â· LinkedIn / IG @brandlifto.
-- **Assets:** ~13 real event photos, 9 partner logos, 3 founder photos.
+- **Assets:** ~13 real event photos, 9 partner logos, 2 founder photos.
 
 ## 4. Proposed new site structure
 
