@@ -116,10 +116,18 @@
   const glow = document.querySelector(".cursor-glow");
   const extrude = document.querySelector(".extrude");
   if (finePointer && !reduced) {
+    const resetHero = () => { if (heroPhoto) { heroPhoto.style.setProperty("--sx", "0"); heroPhoto.style.setProperty("--sy", "0"); } };
+    document.documentElement.addEventListener("pointerleave", resetHero);
+    window.addEventListener("blur", resetHero);
     window.addEventListener("pointermove", (e) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      if (heroPhoto) { heroPhoto.style.setProperty("--sx", nx.toFixed(3)); heroPhoto.style.setProperty("--sy", ny.toFixed(3)); }
+      if (heroPhoto) {
+        const r = heroPhoto.getBoundingClientRect();
+        const clamp = (v) => Math.max(-0.5, Math.min(0.5, v));
+        heroPhoto.style.setProperty("--sx", clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 1.6)).toFixed(3));
+        heroPhoto.style.setProperty("--sy", clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 1.6)).toFixed(3));
+      }
       if (glow) { glow.style.setProperty("--cx", `${e.clientX}px`); glow.style.setProperty("--cy", `${e.clientY}px`); }
       if (extrude) {
         const r = extrude.getBoundingClientRect();
