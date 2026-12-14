@@ -98,15 +98,28 @@
     });
   }
 
+  /* ---- Hero: rotating word in the headline ---- */
+  const words = [...document.querySelectorAll(".rotator__w")];
+  if (words.length > 1 && !reduced) {
+    let w = 0;
+    setInterval(() => {
+      const cur = words[w];
+      cur.classList.remove("is-on"); cur.classList.add("is-out");
+      setTimeout(() => cur.classList.remove("is-out"), 700);
+      w = (w + 1) % words.length;
+      words[w].classList.add("is-on");
+    }, 2600);
+  }
+
   /* ---- Hero parallax, cursor glow, 3D headline ---- */
-  const heroPhoto = document.querySelector(".hero__photo");
+  const heroPhoto = document.querySelector(".hero__stack");
   const glow = document.querySelector(".cursor-glow");
   const extrude = document.querySelector(".extrude");
   if (finePointer && !reduced) {
     window.addEventListener("pointermove", (e) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      if (heroPhoto) { heroPhoto.style.setProperty("--hry", `${-14 + nx * 12}deg`); heroPhoto.style.setProperty("--hrx", `${4 - ny * 10}deg`); }
+      if (heroPhoto) { heroPhoto.style.setProperty("--sx", nx.toFixed(3)); heroPhoto.style.setProperty("--sy", ny.toFixed(3)); }
       if (glow) { glow.style.setProperty("--cx", `${e.clientX}px`); glow.style.setProperty("--cy", `${e.clientY}px`); }
       if (extrude) {
         const r = extrude.getBoundingClientRect();
@@ -135,34 +148,22 @@
     });
   }
 
-  /* ---- Partner wall: cards drop in, then a spotlight moves from logo to logo ---- */
-  const wall = document.querySelector(".logo-wall");
-  if (wall) {
-    const cards = [...wall.querySelectorAll(".logo-card")];
-    cards.forEach((c, i) => c.style.setProperty("--i", i));
-    let timer = null, idx = -1;
-    const step = () => {
-      cards.forEach((c) => c.classList.remove("is-lit"));
-      let next;
-      do { next = Math.floor(Math.random() * cards.length); } while (next === idx && cards.length > 1);
-      idx = next;
-      cards[idx].classList.add("is-lit");
-    };
-    const start = () => { if (!timer && !reduced) { step(); timer = setInterval(step, 1800); } };
-    const stop = () => { clearInterval(timer); timer = null; cards.forEach((c) => c.classList.remove("is-lit")); };
-    wall.addEventListener("mouseenter", stop);
-    wall.addEventListener("mouseleave", () => { if (wall.dataset.visible) start(); });
-    if (!reduced && "IntersectionObserver" in window) {
-      wall.classList.add("is-armed");
-      new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) {
-          wall.classList.add("is-in"); wall.dataset.visible = "1";
-          setTimeout(start, 900);
-        } else { delete wall.dataset.visible; stop(); }
-      }), { threshold: 0.3 }).observe(wall);
-    }
+  /* ---- Partner stage: the floor of logo blocks tilts toward the mouse ---- */
+  const stage = document.querySelector(".logo-stage");
+  const floor = stage && stage.querySelector(".logo-floor");
+  if (floor && finePointer && !reduced) {
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      floor.style.setProperty("--frz", `${-10 + nx * 16}deg`);
+      floor.style.setProperty("--frx", `${46 - ny * 14}deg`);
+    });
+    stage.addEventListener("pointerleave", () => {
+      floor.style.removeProperty("--frz");
+      floor.style.removeProperty("--frx");
+    });
   }
-
   /* ---- Counters ---- */
   const counters = document.querySelectorAll("[data-count]");
   if ("IntersectionObserver" in window && !reduced) {
