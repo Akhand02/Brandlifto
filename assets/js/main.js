@@ -54,7 +54,7 @@
   setActive();
 
   /* ---- 3D scroll reveal ---- */
-  const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__intro, .about > *, .vm__card, .pcard, .team__intro, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
+  const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__head, .serve__photo, .about > *, .vm__card, .pcard, .team__intro, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
   const revealEls = document.querySelectorAll(revealSel);
   revealEls.forEach((el) => {
     el.classList.add("reveal");
