@@ -148,21 +148,61 @@
     });
   }
 
-  /* ---- Partner stage: the floor of logo blocks tilts toward the mouse ---- */
-  const stage = document.querySelector(".logo-stage");
-  const floor = stage && stage.querySelector(".logo-floor");
-  if (floor && finePointer && !reduced) {
-    stage.addEventListener("pointermove", (e) => {
-      const r = stage.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      floor.style.setProperty("--frz", `${-10 + nx * 16}deg`);
-      floor.style.setProperty("--frx", `${46 - ny * 14}deg`);
+  /* ---- Partners: 3D coverflow carousel ---- */
+  const flow = document.querySelector(".flow");
+  if (flow) {
+    const items = [...flow.querySelectorAll(".flow__item")];
+    const n = items.length;
+    const nameEl = document.querySelector(".flow__name");
+    const kindEl = document.querySelector(".flow__kind");
+    const dotsEl = document.querySelector(".flow__dots");
+    const dots = items.map(() => dotsEl.appendChild(document.createElement("span")));
+    let cur = 0, timer = null;
+    const layout = () => {
+      const narrow = window.innerWidth < 860;
+      const first = narrow ? 122 : 258, gap = narrow ? 66 : 178, depth = narrow ? 90 : 150;
+      items.forEach((el, i) => {
+        let d = i - cur;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        const a = Math.abs(d);
+        const s = Math.sign(d);
+        const x = d === 0 ? 0 : s * (first + (a - 1) * gap);
+        el.style.transform = `translateX(${x}px) translateZ(${d === 0 ? 60 : -a * depth}px) rotateY(${d === 0 ? 0 : -s * 38}deg)`;
+        el.style.zIndex = String(100 - a);
+        el.style.opacity = a > 2 ? "0" : String(1 - a * 0.14);
+        el.style.filter = d === 0 ? "none" : `brightness(${1 - a * 0.06})`;
+        el.style.pointerEvents = a > 2 ? "none" : "auto";
+        el.classList.toggle("is-center", d === 0);
+        el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+      });
+      dots.forEach((dt, i) => dt.classList.toggle("is-on", i === cur));
+      nameEl.textContent = items[cur].dataset.name;
+      kindEl.textContent = items[cur].dataset.kind;
+    };
+    const go = (to) => { cur = (to + n) % n; layout(); };
+    const play = () => { if (!reduced && !timer) timer = setInterval(() => go(cur + 1), 2400); };
+    const pause = () => { clearInterval(timer); timer = null; };
+    items.forEach((el, i) => el.addEventListener("click", () => { go(i); pause(); play(); }));
+    document.querySelectorAll(".flow__btn").forEach((b) => b.addEventListener("click", () => { go(cur + Number(b.dataset.dir)); pause(); play(); }));
+    flow.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
     });
-    stage.addEventListener("pointerleave", () => {
-      floor.style.removeProperty("--frz");
-      floor.style.removeProperty("--frx");
+    let startX = null;
+    flow.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    window.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); pause(); play(); }
     });
+    flow.addEventListener("mouseenter", pause);
+    flow.addEventListener("mouseleave", play);
+    window.addEventListener("resize", layout);
+    layout();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : pause())), { threshold: 0.3 }).observe(flow);
+    } else play();
   }
   /* ---- Counters ---- */
   const counters = document.querySelectorAll("[data-count]");
