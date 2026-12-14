@@ -1,4 +1,4 @@
-/* Brandlifto — interactions (nav, 3D tilt, reveals, counters, form) */
+﻿/* Brandlifto — interactions (nav, 3D tilt, reveals, counters, form) */
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -23,7 +23,7 @@
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
 
   /* ---- 3D scroll reveal ---- */
-  const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__intro, .about > *, .vm__card, .founder, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
+  const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__intro, .about > *, .vm__card, .fcard, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
   const revealEls = document.querySelectorAll(revealSel);
   revealEls.forEach((el) => {
     el.classList.add("reveal");
@@ -41,7 +41,7 @@
 
   /* ---- 3D tilt cards ---- */
   if (finePointer && !reduced) {
-    document.querySelectorAll(".svc, .work__item, .case, .serve__list li, .vm__card, .founder, .quote, .stat, .form").forEach((el) => {
+    document.querySelectorAll(".svc, .work__item, .case, .serve__list li, .vm__card, .fcard, .quote, .stat, .form").forEach((el) => {
       el.classList.add("tilt");
       const max = el.matches(".form, .vm__card") ? 4 : el.matches(".work__item--lg") ? 6 : 10;
       let raf = 0;
