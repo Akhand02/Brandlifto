@@ -296,33 +296,57 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- Team ---------- */
 .section__head--center { text-align: center; margin-inline: auto; }
 .section__head--center .eyebrow::after { content: ""; width: 28px; height: 2px; background: currentColor; }
-/* Founders, in the brochure's style: orange page, giant title, arch frames, tag labels */
-.founders { background: var(--accent); color: var(--ink); padding: 90px 0 110px; position: relative; overflow: hidden; }
-.founders__top { display: flex; justify-content: space-between; font: 700 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-.founders__top span:last-child { opacity: .7; }
-.founders__title { font: 400 clamp(96px, 20vw, 290px)/.8 "Anton", "Archivo", sans-serif; letter-spacing: -.005em; margin: 18px 0 0; color: var(--ink); }
-.founders__grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: clamp(28px, 5vw, 70px); margin-top: clamp(-150px, -10vw, -50px); perspective: 1200px; }
-.fcard { position: relative; }
-.fcard.tilt::after { display: none; }
-.fcard__stage { position: relative; aspect-ratio: 380 / 520; }
-.fcard__arch { position: absolute; inset: 24% 0 0 0; border-radius: 999px 999px 0 0; box-shadow: 0 40px 60px -30px rgba(0,0,0,.45); }
-.fcard--cream .fcard__arch { background: var(--paper); }
-.fcard--dark .fcard__arch { background: var(--ink); }
-.fcard__layer { position: absolute; inset: 0; }
-.fcard__layer--in { clip-path: inset(24% 0 0 0 round 999px 999px 0 0); }
-.fcard__layer--out { clip-path: inset(0 0 66% 0); }
-.fcard__img { position: absolute; bottom: 0; left: 50%; transform: translateX(var(--shift, -50%)); height: var(--h, 100%); width: auto; max-width: none; transition: transform .6s var(--ease); }
-.fcard--cream { --h: 100%; }
-/* Ehtesham's photo is a bust: keep it inside the arch, as in the brochure */
-.fcard--dark { --h: 75%; --shift: -55%; }
-.fcard--dark .fcard__layer--out { display: none; }
-.fcard:hover .fcard__img { transform: translateX(var(--shift, -50%)) scale(1.03); transform-origin: 50% 100%; }
-.fcard__label { position: absolute; left: 7%; right: 7%; bottom: 7%; display: grid; justify-items: start; gap: 7px; transform: translateZ(calc(var(--z) * 40px)); transition: transform .5s var(--ease); }
-.fcard__role { font: 600 11px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; background: var(--paper); color: var(--ink); padding: 5px 8px; border: 1px solid var(--ink); }
-.fcard__name { font: 400 clamp(22px, 2.3vw, 30px)/1 "Anton", "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .01em; padding: 7px 11px 6px; background: var(--ink); color: var(--paper); }
-.fcard--dark .fcard__name { background: var(--accent); color: var(--ink); }
-.fcard__phone { font: 600 12.5px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; background: #e4ff3a; color: var(--ink); padding: 6px 9px; text-decoration: none; transition: transform .25s var(--ease); }
-.fcard__phone:hover { transform: translateY(-2px); }
+/* ---------- Founders: editorial portrait cards ---------- */
+.team { background: var(--ink); color: var(--paper); padding: 130px 0; position: relative; overflow: hidden; }
+.team::before { content: ""; position: absolute; width: 900px; height: 900px; left: -300px; top: -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,74,28,.22), transparent); pointer-events: none; }
+.team__wrap { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 60px; align-items: center; }
+.team__intro p:not(.eyebrow) { color: var(--muted-light); font-size: 18px; margin: 24px 0 32px; max-width: 380px; }
+.team__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; perspective: 1400px; }
+.team__cards .pcard:nth-child(2) { margin-top: 70px; }
+
+.pcard {
+  --mx: 0; --my: 0;
+  position: relative; height: 540px; border-radius: 26px; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(90% 60% at 50% 30%, rgba(255,122,61,.28), transparent 65%),
+    linear-gradient(180deg, #2a221b 0%, #15110e 70%);
+  box-shadow: inset 0 0 0 1px rgba(245,239,230,.1), 0 50px 80px -40px rgba(0,0,0,.9);
+  transition: box-shadow .5s var(--ease);
+}
+.pcard:hover { box-shadow: inset 0 0 0 1px rgba(255,74,28,.7), 0 60px 90px -40px rgba(255,74,28,.35); }
+.pcard__bgname {
+  position: absolute; z-index: 0; top: 18px; right: 12px;
+  writing-mode: vertical-rl;
+  font: 900 112px/0.9 var(--display); letter-spacing: -.03em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(255,122,61,.55);
+  transform: translate3d(calc(var(--mx) * -30px), calc(var(--my) * -24px), 0);
+  transition: transform .35s var(--ease), -webkit-text-stroke-color .5s;
+}
+.pcard:hover .pcard__bgname { -webkit-text-stroke-color: rgba(255,122,61,.95); }
+.pcard__img {
+  position: absolute; z-index: 1; bottom: 0; left: 50%;
+  height: var(--h, 96%); width: auto; max-width: none;
+  filter: grayscale(1) contrast(1.12) brightness(1.02);
+  transform: translate3d(calc(-50% + var(--mx) * 16px), calc(var(--my) * 8px), 0);
+  transition: filter .7s var(--ease), transform .35s var(--ease);
+}
+.pcard:hover .pcard__img { filter: grayscale(0) contrast(1.04); }
+@media (hover: none) { .pcard__img { filter: contrast(1.04); } }
+.pcard--bust { --h: 80%; }
+.pcard--bust .pcard__img { left: 46%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%); mask-image: linear-gradient(180deg, transparent 0, #000 14%); }
+.pcard__info {
+  position: absolute; z-index: 2; inset: auto 0 0 0; padding: 120px 26px 26px;
+  background: linear-gradient(180deg, transparent 0%, rgba(13,11,9,.75) 38%, #0d0b09 78%);
+  transform: translateZ(calc(var(--z) * 40px)); transition: transform .5s var(--ease);
+}
+.pcard__no { position: absolute; right: 24px; bottom: 26px; font: 900 15px/1 var(--display); color: var(--accent); letter-spacing: .08em; }
+.pcard__role { margin: 0 0 8px; font: 600 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
+.pcard__name { font: 900 clamp(22px, 2vw, 28px)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 14px; max-width: 85%; }
+.pcard__phone { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: rgba(245,239,230,.08); border: 1px solid rgba(245,239,230,.16); color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 600; transition: background .25s, border-color .25s, transform .25s var(--ease); }
+.pcard__phone span { color: var(--accent); }
+.pcard__phone:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+.pcard__phone:hover span { color: #fff; }
+.pcard.tilt::after { border-radius: 26px; z-index: 3; }
 /* ---------- Testimonials ---------- */
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px; align-items: stretch; }
 .quote { margin: 0; padding: 96px 32px 32px; border-radius: 22px; background: #fff; box-shadow: 0 1px 0 var(--line), 0 30px 50px -28px rgba(11,10,9,.35); display: flex; flex-direction: column; justify-content: space-between; gap: 30px; overflow: hidden; }
@@ -445,6 +469,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .work__item { flex: 1 1 100%; }
   .serve, .about, .contact, .vm { grid-template-columns: 1fr; gap: 40px; }
   .quotes { grid-template-columns: 1fr; }
+  .team__wrap { grid-template-columns: 1fr; gap: 44px; }
   .proof { grid-template-columns: 1fr 1fr; }
   .wall { height: 380px; }
   .logo-tile { width: 170px; height: 94px; padding: 12px 16px; }
@@ -452,8 +477,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .wall__row img { height: 240px; }
 }
 @media (max-width: 560px) {
-  .cases, .form__row, .values { grid-template-columns: 1fr; }
-  .founders__grid { grid-template-columns: minmax(0, 360px); margin-top: -40px; gap: 50px; }
+  .cases, .form__row, .values, .team__cards { grid-template-columns: 1fr; }
+  .team__cards .pcard:nth-child(2) { margin-top: 0; }
+  .pcard { height: 500px; }
   .footer__grid { grid-template-columns: 1fr; }
   .form { padding: 26px 20px; }
   .hero__content { padding-top: 120px; }

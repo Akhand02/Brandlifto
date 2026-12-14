@@ -23,7 +23,7 @@
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
 
   /* ---- 3D scroll reveal ---- */
-  const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__intro, .about > *, .vm__card, .fcard, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
+  const revealSel = ".section__head, .svc, .work__item, .case, .serve__list li, .serve__intro, .about > *, .vm__card, .pcard, .team__intro, .quote, .proof, .stat, .contact__info, .form, .liftoff h2";
   const revealEls = document.querySelectorAll(revealSel);
   revealEls.forEach((el) => {
     el.classList.add("reveal");
@@ -41,7 +41,7 @@
 
   /* ---- 3D tilt cards ---- */
   if (finePointer && !reduced) {
-    document.querySelectorAll(".svc, .work__item, .case, .serve__list li, .vm__card, .fcard, .quote, .stat, .form").forEach((el) => {
+    document.querySelectorAll(".svc, .work__item, .case, .serve__list li, .vm__card, .pcard, .quote, .stat, .form").forEach((el) => {
       el.classList.add("tilt");
       const max = el.matches(".form, .vm__card") ? 4 : el.matches(".work__item--lg") ? 6 : 10;
       let raf = 0;
@@ -87,6 +87,21 @@
     }, { passive: true });
   } else if (glow) {
     glow.remove();
+  }
+
+  /* ---- Founder cards: depth parallax (name behind moves one way, portrait the other) ---- */
+  if (finePointer && !reduced) {
+    document.querySelectorAll(".pcard").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--mx", 0);
+        card.style.setProperty("--my", 0);
+      });
+    });
   }
 
   /* ---- Counters ---- */
